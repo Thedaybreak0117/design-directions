@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fern &amp; Field — B</title>
+<style>
+  body { margin:0; background:#eef0f2; color:#111827; font-family: system-ui, sans-serif; display:flex; min-height:100vh; }
+  nav { width: 180px; background:#1d4ed8; color:#fff; padding:20px; font-family: ui-monospace, monospace; }
+  main { flex:1; padding:24px; }
+  h1 { font-size: 1.6rem; margin:0 0 16px; text-transform: uppercase; letter-spacing:.05em; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .tile { background:#fff; border:2px solid #111827; padding:14px; }
+  .due { background:#facc15; }
+  button { background:#111827; color:#fff; border:0; padding:12px 20px; font-family: ui-monospace, monospace; cursor:pointer; margin-top:16px; }
+</style></head>
+<body>
+  <nav>FERN &amp;<br>FIELD<br><br>STATUS<br>BOARD</nav>
+  <main>
+    <h1>Plant status board</h1>
+    <div class="grid">
+      <div class="tile"><strong>Monstera deliciosa</strong><br>Water in 2 days</div>
+      <div class="tile due"><strong>Boston fern</strong><br>Water today</div>
+      <div class="tile"><strong>Olive tree</strong><br>Water in 5 days</div>
+    </div>
+    <button type="button">Add a plant</button>
+  </main>
+</body></html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; frame-src 'self' data:; img-src data:;">
+<title>Fern &amp; Field — design directions</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: #eceff3; color: #1c2333; }
+  header { padding: 18px 22px 4px; }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  header p { margin: 0; color: #5a6478; font-size: .9rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 14px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .col { background: #fff; border: 1px solid #d4dae3; border-radius: 10px; padding: 12px; }
+  .col h2 { font-size: 1rem; margin: 0 0 8px; }
+  .card p { margin: 2px 0; font-size: .85rem; color: #333c4e; }
+  .card .ns { font-weight: 700; color: #1c2333; }
+  .palette { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+  .chip { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #c3cad4; display: inline-block; }
+  .palette code { font-size: .75rem; margin-right: 6px; }
+  iframe { width: 100%; height: 78vh; border: 1px solid #d4dae3; border-radius: 6px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fern &amp; Field — design directions</h1>
+  <p>Same product facts, same sample data. Only the design variables change. The direction is chosen by the user.</p>
+</header>
+<div class="grid">
+<section class="col"><h2>A — Botanical Ledger</h2><div class="card"><p class="ns">North star: A calm field notebook that treats every plant like a specimen worth recording.</p>
+<p>Tone: energy 2/5, polish 4/5, density 2/5, weight 2/5, solemnity 4/5</p>
+<p>Type: Serif display (Georgia, &#x27;Times New Roman&#x27;, serif); scale ratio 1.5</p>
+<div class="palette"><span class="chip" style="background:#f7f3e8"></span><code>#f7f3e8</code><span class="chip" style="background:#2e5339"></span><code>#2e5339</code><span class="chip" style="background:#c9a227"></span><code>#c9a227</code></div>
+<p>Single-column ledger layout, ruled lines, line-drawn leaf diagram as the main visual.</p></div><iframe sandbox="allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Fern &amp;amp; Field — A&lt;/title&gt;
+&lt;style&gt;
+  body { margin:0; background:#f7f3e8; color:#22301f; font-family: Georgia, &quot;Times New Roman&quot;, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: 3rem; margin: 0 0 8px; color:#2e5339; }
+  .rule { border-top: 2px solid #2e5339; margin: 16px 0; }
+  .entry { border-bottom: 1px solid #b9bfa5; padding: 12px 0; display:flex; justify-content:space-between; }
+  button { background:#2e5339; color:#f7f3e8; border:0; padding:12px 22px; font: inherit; cursor:pointer; }
+  .accent { color:#c9a227; }
+  .leaf { display:block; margin: 20px auto; }
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+  &lt;p class=&quot;accent&quot;&gt;SPECIMEN No. 01&lt;/p&gt;
+  &lt;h1&gt;Fern &amp;amp; Field&lt;/h1&gt;
+  &lt;p&gt;A plant-watering reminder. Your plants, recorded like specimens.&lt;/p&gt;
+  &lt;svg class=&quot;leaf&quot; width=&quot;120&quot; height=&quot;160&quot; viewBox=&quot;0 0 120 160&quot; role=&quot;img&quot; aria-label=&quot;Line drawing of a leaf&quot; fill=&quot;none&quot; stroke=&quot;#2e5339&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;title&gt;Line drawing of a leaf&lt;/title&gt;
+    &lt;path d=&quot;M60 8 C 94 38, 98 88, 60 148 C 22 88, 26 38, 60 8 Z&quot;/&gt;
+    &lt;path d=&quot;M60 18 L60 142&quot; stroke=&quot;#c9a227&quot;/&gt;
+    &lt;path d=&quot;M60 48 C 74 44, 84 36, 90 26&quot;/&gt;
+    &lt;path d=&quot;M60 48 C 46 44, 36 36, 30 26&quot;/&gt;
+    &lt;path d=&quot;M60 82 C 76 78, 87 68, 93 56&quot;/&gt;
+    &lt;path d=&quot;M60 82 C 44 78, 33 68, 27 56&quot;/&gt;
+    &lt;path d=&quot;M60 114 C 72 110, 81 102, 87 92&quot;/&gt;
+    &lt;path d=&quot;M60 114 C 48 110, 39 102, 33 92&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;entry&quot;&gt;&lt;span&gt;Monstera deliciosa&lt;/span&gt;&lt;span&gt;Water in 2 days&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;entry&quot;&gt;&lt;span&gt;Boston fern&lt;/span&gt;&lt;span&gt;Water today&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;entry&quot;&gt;&lt;span&gt;Olive tree&lt;/span&gt;&lt;span&gt;Water in 5 days&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;rule&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot;&gt;Add a plant&lt;/button&gt;
+&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+" title="A — Botanical Ledger"></iframe></section>
+<section class="col"><h2>B — Metro Grid</h2><div class="card"><p class="ns">North star: A transit board for your plants: status at a glance, nothing decorative.</p>
+<p>Tone: energy 2/5, polish 4/5, density 2/5, weight 2/5, solemnity 4/5</p>
+<p>Type: Grotesque sans with mono accents (system-ui, ui-monospace, monospace); scale ratio 1.25</p>
+<div class="palette"><span class="chip" style="background:#eef0f2"></span><code>#eef0f2</code><span class="chip" style="background:#1d4ed8"></span><code>#1d4ed8</code><span class="chip" style="background:#facc15"></span><code>#facc15</code></div>
+<p>Left-rail dashboard grid of status tiles; geometric grid tiles are the main visual.</p></div><iframe sandbox="allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Fern &amp;amp; Field — B&lt;/title&gt;
+&lt;style&gt;
+  body { margin:0; background:#eef0f2; color:#111827; font-family: system-ui, sans-serif; display:flex; min-height:100vh; }
+  nav { width: 180px; background:#1d4ed8; color:#fff; padding:20px; font-family: ui-monospace, monospace; }
+  main { flex:1; padding:24px; }
+  h1 { font-size: 1.6rem; margin:0 0 16px; text-transform: uppercase; letter-spacing:.05em; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .tile { background:#fff; border:2px solid #111827; padding:14px; }
+  .due { background:#facc15; }
+  button { background:#111827; color:#fff; border:0; padding:12px 20px; font-family: ui-monospace, monospace; cursor:pointer; margin-top:16px; }
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;FERN &amp;amp;&lt;br&gt;FIELD&lt;br&gt;&lt;br&gt;STATUS&lt;br&gt;BOARD&lt;/nav&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Plant status board&lt;/h1&gt;
+    &lt;div class=&quot;grid&quot;&gt;
+      &lt;div class=&quot;tile&quot;&gt;&lt;strong&gt;Monstera deliciosa&lt;/strong&gt;&lt;br&gt;Water in 2 days&lt;/div&gt;
+      &lt;div class=&quot;tile due&quot;&gt;&lt;strong&gt;Boston fern&lt;/strong&gt;&lt;br&gt;Water today&lt;/div&gt;
+      &lt;div class=&quot;tile&quot;&gt;&lt;strong&gt;Olive tree&lt;/strong&gt;&lt;br&gt;Water in 5 days&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button type=&quot;button&quot;&gt;Add a plant&lt;/button&gt;
+  &lt;/main&gt;
+&lt;/body&gt;&lt;/html&gt;
+" title="B — Metro Grid"></iframe></section>
+<section class="col"><h2>C — Night Conservatory</h2><div class="card"><p class="ns">North star: A quiet glasshouse after dark, where one plant takes the stage at a time.</p>
+<p>Tone: energy 2/5, polish 4/5, density 2/5, weight 2/5, solemnity 4/5</p>
+<p>Type: High-contrast display serif (&#x27;Didot&#x27;, &#x27;Bodoni MT&#x27;, serif); scale ratio 2.0</p>
+<div class="palette"><span class="chip" style="background:#171321"></span><code>#171321</code><span class="chip" style="background:#7c5cbf"></span><code>#7c5cbf</code><span class="chip" style="background:#d4af37"></span><code>#d4af37</code></div>
+<p>Centered dark stage; oversized typographic hero is the main visual.</p></div><iframe sandbox="allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Fern &amp;amp; Field — C&lt;/title&gt;
+&lt;style&gt;
+  body { margin:0; background:#171321; color:#efe9dc; font-family: Didot, &quot;Bodoni MT&quot;, serif; text-align:center; }
+  main { max-width: 720px; margin: 0 auto; padding: 72px 24px; }
+  h1 { font-size: 5rem; margin: 0 0 12px; font-weight: 500; }
+  .gold { color:#d4af37; }
+  ul { list-style:none; padding:0; line-height:2; color:#cbb8e8; }
+  button { background:transparent; color:#d4af37; border:1px solid #d4af37; padding:12px 28px; font: inherit; cursor:pointer; margin-top:24px; }
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+  &lt;p class=&quot;gold&quot;&gt;AFTER DARK&lt;/p&gt;
+  &lt;h1&gt;Fern &amp;amp; Field&lt;/h1&gt;
+  &lt;p&gt;A plant-watering reminder, staged one plant at a time.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Monstera deliciosa — water in 2 days&lt;/li&gt;
+    &lt;li&gt;Boston fern — water today&lt;/li&gt;
+    &lt;li&gt;Olive tree — water in 5 days&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type=&quot;button&quot;&gt;Add a plant&lt;/button&gt;
+&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+" title="C — Night Conservatory"></iframe></section>
+</div>
+</body>
+</html>
