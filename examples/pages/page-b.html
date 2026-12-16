@@ -11,6 +11,11 @@
   .tile { background:#fff; border:2px solid #111827; padding:14px; }
   .due { background:#facc15; }
   button { background:#111827; color:#fff; border:0; padding:12px 20px; font-family: ui-monospace, monospace; cursor:pointer; margin-top:16px; }
+  @media (max-width: 640px) {
+    body { flex-direction:column; }
+    nav { width:auto; padding:12px 20px; }
+    .grid { grid-template-columns:1fr; }
+  }
 </style></head>
 <body>
   <nav>FERN &amp;<br>FIELD<br><br>STATUS<br>BOARD</nav>

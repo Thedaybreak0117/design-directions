@@ -8,20 +8,30 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-         background: #eceff3; color: #1c2333; }
+         background: #eceff3; color: #1c2333; line-height: 1.5; }
   header { padding: 18px 22px 4px; }
-  h1 { font-size: 1.25rem; margin: 0 0 4px; }
-  header p { margin: 0; color: #5a6478; font-size: .9rem; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 14px; }
-  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
-  .col { background: #fff; border: 1px solid #d4dae3; border-radius: 10px; padding: 12px; }
-  .col h2 { font-size: 1rem; margin: 0 0 8px; }
-  .card p { margin: 2px 0; font-size: .85rem; color: #333c4e; }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; overflow-wrap: anywhere; }
+  header p { margin: 0; color: #4a5366; font-size: .9rem; }
+  .vr { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 22px 0; }
+  .views span { font-size: .85rem; color: #4a5366; }
+  .views label { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px;
+                 border: 1px solid #6b7488; border-radius: 6px; background: #ffffff; color: #1c2333;
+                 font-size: .85rem; cursor: pointer; overflow-wrap: anywhere; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 14px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .col { background: #ffffff; border: 1px solid #d4dae3; border-radius: 10px; padding: 12px; min-width: 0; }
+  .col h2 { font-size: 1rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+  .card p { margin: 2px 0; font-size: .85rem; color: #333c4e; overflow-wrap: anywhere; }
   .card .ns { font-weight: 700; color: #1c2333; }
   .palette { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
-  .chip { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #c3cad4; display: inline-block; }
-  .palette code { font-size: .75rem; margin-right: 6px; }
-  iframe { width: 100%; height: 78vh; border: 1px solid #d4dae3; border-radius: 6px; background: #fff; }
+  .chip { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #6b7488; display: inline-block; }
+  .palette code { font-size: .75rem; margin-right: 6px; overflow-wrap: anywhere; }
+  iframe { display: block; width: 100%; height: 78vh; border: 1px solid #d4dae3; border-radius: 6px; background: #ffffff; }
+  #view-all:checked ~ .views label[for="view-all"], #view-1:checked ~ .views label[for="view-1"], #view-2:checked ~ .views label[for="view-2"], #view-3:checked ~ .views label[for="view-3"] { background: #1c2333; color: #ffffff; border-color: #1c2333; }
+  #view-all:focus-visible ~ .views label[for="view-all"], #view-1:focus-visible ~ .views label[for="view-1"], #view-2:focus-visible ~ .views label[for="view-2"], #view-3:focus-visible ~ .views label[for="view-3"] { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  #view-1:checked ~ .grid, #view-2:checked ~ .grid, #view-3:checked ~ .grid { grid-template-columns: minmax(0, 1fr); }
+  #view-1:checked ~ .grid .col:not(#col-1), #view-2:checked ~ .grid .col:not(#col-2), #view-3:checked ~ .grid .col:not(#col-3) { display: none; }
 </style>
 </head>
 <body>
@@ -29,8 +39,14 @@
   <h1>Fern &amp; Field — design directions</h1>
   <p>Same product facts, same sample data. Only the design variables change. The direction is chosen by the user.</p>
 </header>
+<main>
+<input class="vr" type="radio" name="view" id="view-all" checked>
+<input class="vr" type="radio" name="view" id="view-1">
+<input class="vr" type="radio" name="view" id="view-2">
+<input class="vr" type="radio" name="view" id="view-3">
+<div class="views"><span>View:</span><label for="view-all">Side by side</label><label for="view-1">A — Botanical Ledger</label><label for="view-2">B — Metro Grid</label><label for="view-3">C — Night Conservatory</label></div>
 <div class="grid">
-<section class="col"><h2>A — Botanical Ledger</h2><div class="card"><p class="ns">North star: A calm field notebook that treats every plant like a specimen worth recording.</p>
+<section class="col" id="col-1" aria-labelledby="col-1-h"><h2 id="col-1-h">A — Botanical Ledger</h2><div class="card"><p class="ns">North star: A calm field notebook that treats every plant like a specimen worth recording.</p>
 <p>Tone: energy 2/5, polish 4/5, density 2/5, weight 2/5, solemnity 4/5</p>
 <p>Type: Serif display (Georgia, &#x27;Times New Roman&#x27;, serif); scale ratio 1.5</p>
 <div class="palette"><span class="chip" style="background:#f7f3e8"></span><code>#f7f3e8</code><span class="chip" style="background:#2e5339"></span><code>#2e5339</code><span class="chip" style="background:#c9a227"></span><code>#c9a227</code></div>
@@ -45,7 +61,7 @@
   .rule { border-top: 2px solid #2e5339; margin: 16px 0; }
   .entry { border-bottom: 1px solid #b9bfa5; padding: 12px 0; display:flex; justify-content:space-between; }
   button { background:#2e5339; color:#f7f3e8; border:0; padding:12px 22px; font: inherit; cursor:pointer; }
-  .accent { color:#c9a227; }
+  .accent { display:inline-block; color:#2e5339; border-bottom:2px solid #c9a227; }
   .leaf { display:block; margin: 20px auto; }
 &lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;&lt;main&gt;
@@ -71,7 +87,7 @@
   &lt;button type=&quot;button&quot;&gt;Add a plant&lt;/button&gt;
 &lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
 " title="A — Botanical Ledger"></iframe></section>
-<section class="col"><h2>B — Metro Grid</h2><div class="card"><p class="ns">North star: A transit board for your plants: status at a glance, nothing decorative.</p>
+<section class="col" id="col-2" aria-labelledby="col-2-h"><h2 id="col-2-h">B — Metro Grid</h2><div class="card"><p class="ns">North star: A transit board for your plants: status at a glance, nothing decorative.</p>
 <p>Tone: energy 2/5, polish 4/5, density 2/5, weight 2/5, solemnity 4/5</p>
 <p>Type: Grotesque sans with mono accents (system-ui, ui-monospace, monospace); scale ratio 1.25</p>
 <div class="palette"><span class="chip" style="background:#eef0f2"></span><code>#eef0f2</code><span class="chip" style="background:#1d4ed8"></span><code>#1d4ed8</code><span class="chip" style="background:#facc15"></span><code>#facc15</code></div>
@@ -88,6 +104,11 @@
   .tile { background:#fff; border:2px solid #111827; padding:14px; }
   .due { background:#facc15; }
   button { background:#111827; color:#fff; border:0; padding:12px 20px; font-family: ui-monospace, monospace; cursor:pointer; margin-top:16px; }
+  @media (max-width: 640px) {
+    body { flex-direction:column; }
+    nav { width:auto; padding:12px 20px; }
+    .grid { grid-template-columns:1fr; }
+  }
 &lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
   &lt;nav&gt;FERN &amp;amp;&lt;br&gt;FIELD&lt;br&gt;&lt;br&gt;STATUS&lt;br&gt;BOARD&lt;/nav&gt;
@@ -102,7 +123,7 @@
   &lt;/main&gt;
 &lt;/body&gt;&lt;/html&gt;
 " title="B — Metro Grid"></iframe></section>
-<section class="col"><h2>C — Night Conservatory</h2><div class="card"><p class="ns">North star: A quiet glasshouse after dark, where one plant takes the stage at a time.</p>
+<section class="col" id="col-3" aria-labelledby="col-3-h"><h2 id="col-3-h">C — Night Conservatory</h2><div class="card"><p class="ns">North star: A quiet glasshouse after dark, where one plant takes the stage at a time.</p>
 <p>Tone: energy 2/5, polish 4/5, density 2/5, weight 2/5, solemnity 4/5</p>
 <p>Type: High-contrast display serif (&#x27;Didot&#x27;, &#x27;Bodoni MT&#x27;, serif); scale ratio 2.0</p>
 <div class="palette"><span class="chip" style="background:#171321"></span><code>#171321</code><span class="chip" style="background:#7c5cbf"></span><code>#7c5cbf</code><span class="chip" style="background:#d4af37"></span><code>#d4af37</code></div>
@@ -131,5 +152,6 @@
 &lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
 " title="C — Night Conservatory"></iframe></section>
 </div>
+</main>
 </body>
 </html>

@@ -105,10 +105,15 @@ keys for the four difference items — `skeleton_key`, `type_key`,
 `colour_key`, `visual_key` — and optionally `reference_shared` (how many of
 the four items the card shares with a reference source it consulted).
 
+Two keys count as the same after Unicode NFKC folding, case folding, and
+collapsing runs of whitespace, so `Serif  Display`, `serif display`, and a
+full-width spelling of the same words are one key.
+
 - Exit 0: pass — every pair shares at most one item.
 - Exit 1: a rule is violated.
-- Exit 2: input unusable (including missing keys, which means the check
-  cannot be performed).
+- Exit 2: input unusable (including missing, null, or non-text keys, a
+  card that is not an object, or a `reference_shared` that is not a whole
+  number from 0 to 4 — the check cannot be performed).
 
 ### Comparison page
 
@@ -120,7 +125,18 @@ python3 tools/build_comparison.py --cards cards.json \
 Takes 2–4 direction pages (full HTML documents or body fragments), embeds
 them in sandboxed `srcdoc` iframes, and writes a single self-contained
 comparison page with each card's north star, tone, palette swatches, and
-type next to its rendering. No external requests.
+type next to its rendering. No external requests and no scripts.
+
+- The page opens side by side. Side by side, each direction gets only a
+  fraction of the window, so the "View" switch at the top (CSS only) can
+  also show one direction at the full window width — use that view to
+  judge a direction at the primary viewport.
+- `--lang ja` sets the language tag of the page and of wrapped fragments
+  (default `en`).
+- A palette entry that is not a plain CSS colour (hex, a colour name, or
+  `rgb()` / `hsl()` / `oklch()`-style notation) is listed as text without
+  a swatch.
+- Exit 0: page written. Exit 2: input unusable — nothing is written.
 
 ## Example
 
@@ -140,8 +156,22 @@ python3 tools/build_comparison.py --cards examples/cards.json \
     --title "Fern & Field — design directions" \
     examples/pages/page-a.html examples/pages/page-b.html \
     examples/pages/page-c.html -o examples/comparison.html
-# wrote examples/comparison.html (9572 bytes, 3 directions)
+# wrote examples/comparison.html (11879 bytes, 3 directions)
 ```
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Standard library only. The tests cover both tools: the rules and the
+unusable-input cases of the difference check; the structure of the
+generated page (balanced markup, no script, sandboxed frames), the
+escaping of card text, and the view switch; and the WCAG contrast of the
+comparison page's own colours and of the sample pages' text. They also
+fail when `examples/comparison.html` is out of date. They do not open a
+browser — how a page looks is still judged by eye.
 
 ## Notes and limits
 
